@@ -49,8 +49,25 @@ fn bytes<T>(v: &T) -> &[u8] {
 }
 
 pub fn text(s: &str) -> Result<()> {
+    put_text(s, false)
+}
+/// Text that was there before. It is not new, so the clipboard history does not hear of it again.
+pub fn text_again(s: &str) -> Result<()> {
+    put_text(s, true)
+}
+/// How password managers say that a text is nobody else's business.
+fn private() -> u32 {
+    unsafe { RegisterClipboardFormatW(w!("ExcludeClipboardContentFromMonitorProcessing")) }
+}
+pub fn secret() -> bool {
+    unsafe { IsClipboardFormatAvailable(private()) }.is_ok()
+}
+fn put_text(s: &str, quietly: bool) -> Result<()> {
     let c = Open::new()?;
     unsafe { EmptyClipboard()? };
+    if quietly {
+        c.put(private(), &[0; 4])?;
+    }
     let wide: Vec<u8> = s.replace("\r\n", "\n").replace('\n', "\r\n").encode_utf16().chain([0]).flat_map(u16::to_le_bytes).collect();
     c.put(CF_UNICODETEXT.0 as u32, &wide)
 }

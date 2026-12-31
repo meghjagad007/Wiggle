@@ -88,9 +88,10 @@ pub fn press(chords: &[keys::Chord]) {
 }
 
 /// The marked text of the program in front. Ctrl+Insert copies like Ctrl+C, but does not stop what is
-/// running in a terminal. The clipboard gets its text back.
+/// running in a terminal. The clipboard gets its text back, unless a password manager put it there:
+/// its owner wants to clear it soon, and would not find it again.
 pub fn selection() -> String {
-    let (old, before) = (clip::read(), clip::number());
+    let (old, before) = (if clip::secret() { None } else { clip::read() }, clip::number());
     press(&[vec![keys::CTRL, 0x2D]]);
     let end = Instant::now() + Duration::from_millis(350);
     while clip::number() == before {
@@ -102,7 +103,7 @@ pub fn selection() -> String {
     std::thread::sleep(Duration::from_millis(20));
     let got = clip::read().unwrap_or_default();
     if let Some(o) = old {
-        let _ = clip::text(&o);
+        let _ = clip::text_again(&o);
     }
     got.trim().to_string()
 }
