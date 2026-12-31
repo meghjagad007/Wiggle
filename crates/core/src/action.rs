@@ -148,7 +148,7 @@ pub struct Facts {
     pub values: Vec<(&'static str, String)>,
 }
 
-pub const PLACEHOLDERS: [&str; 10] = ["capture", "selection", "clipboard", "title", "app", "x", "y", "date", "time", "home"];
+pub const PLACEHOLDERS: [&str; 11] = ["capture", "selection", "clipboard", "title", "app", "x", "y", "date", "time", "home", "captures"];
 
 impl Facts {
     pub fn set(&mut self, name: &'static str, v: impl Into<String>) {

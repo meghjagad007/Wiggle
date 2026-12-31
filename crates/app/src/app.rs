@@ -465,6 +465,7 @@ impl App {
         f.set("date", date);
         f.set("time", time);
         f.set("home", sys::home().display().to_string());
+        f.set("captures", self.dir().display().to_string());
         if let Some(c) = capture {
             f.set("capture", c.display().to_string());
         }
@@ -603,6 +604,11 @@ impl App {
     fn repaint(&mut self) {
         if let Mode::Panel(p) = &mut self.mode {
             let _ = p.paint(&self.stage, &self.home, &self.thumbs, install::starts());
+            // What is under the pointer may have another size now, or be something else.
+            let (x, y) = self.local(sys::cursor());
+            if let Mode::Panel(p) = &mut self.mode {
+                let _ = p.moved(&self.stage, x, y);
+            }
         }
     }
     pub fn command(&mut self, c: &str) {
