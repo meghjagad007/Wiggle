@@ -95,7 +95,7 @@ cargo build --release
 target\release\wiggle.exe
 ```
 
-For trying things out next to the installed one, set `WIGGLE_HOME` to an empty folder and use `cargo build --profile fast`.
+For trying things out next to the installed one, set `WIGGLE_TRIAL` to an empty folder and use `cargo build --profile fast`.
 
 | Crate | |
 |---|---|

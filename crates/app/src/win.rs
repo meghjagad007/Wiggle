@@ -32,7 +32,7 @@ static SENSED: AtomicU32 = AtomicU32::new(0);
 
 /// One for trying things out does not talk to the one that is in use.
 fn class() -> HSTRING {
-    HSTRING::from(if std::env::var_os("WIGGLE_HOME").is_some() { "WiggleTrial" } else { "Wiggle" })
+    HSTRING::from(if std::env::var_os("WIGGLE_TRIAL").is_some() { "WiggleTrial" } else { "Wiggle" })
 }
 
 thread_local! {

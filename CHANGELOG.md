@@ -3,6 +3,7 @@
 ## 0.1.1
 
 - Wiggle takes its libraries, PowerShell and Notepad only from Windows itself, never from the folder it was downloaded to.
+- A script can call `wiggle` itself. For a trial copy, set `WIGGLE_TRIAL` instead of `WIGGLE_HOME`.
 
 ## 0.1.0
 

@@ -130,7 +130,7 @@ pub fn encode(w: u32, h: u32, bgra: &[u8]) -> Result<Vec<u8>> {
 /// Where pictures are kept.
 pub fn dir(chosen: &str) -> PathBuf {
     if chosen.is_empty() {
-        std::env::var_os("WIGGLE_HOME").map(|h| PathBuf::from(h).join("captures")).unwrap_or_else(|| sys::folder(&FOLDERID_Pictures).unwrap_or_else(sys::home).join("Wiggle"))
+        std::env::var_os("WIGGLE_TRIAL").map(|h| PathBuf::from(h).join("captures")).unwrap_or_else(|| sys::folder(&FOLDERID_Pictures).unwrap_or_else(sys::home).join("Wiggle"))
     } else {
         PathBuf::from(chosen)
     }

@@ -131,7 +131,7 @@ pub fn system(program: &str) -> PathBuf {
 }
 /// Settings and actions; another place for trying things out.
 pub fn base() -> PathBuf {
-    std::env::var_os("WIGGLE_HOME").map_or_else(|| home().join(".wiggle"), PathBuf::from)
+    std::env::var_os("WIGGLE_TRIAL").map_or_else(|| home().join(".wiggle"), PathBuf::from)
 }
 
 /// Open something with whatever program is meant for it.
