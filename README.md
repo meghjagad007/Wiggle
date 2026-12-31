@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/images/banner.webp" width="100%" alt="The mouse is wiggled, and a ring of actions opens around the pointer"></p>
 <h1 align="center">Wiggle</h1>
 <p align="center">Shake the mouse, and your own actions appear around it. For Windows 11.</p>
-<p align="center"><a href="https://github.com/meghjagad007/wiggle/releases/latest">Download</a> · <a href="#your-own-actions">Make an action</a> · <a href="PRIVACY.md">Privacy</a> · <a href="CHANGELOG.md">What is new</a></p>
+<p align="center"><a href="https://github.com/meghjagad007/Wiggle/releases/latest">Download</a> · <a href="#your-own-actions">Make an action</a> · <a href="PRIVACY.md">Privacy</a> · <a href="CHANGELOG.md">What is new</a></p>
 
 Screenshots, text out of pictures, a gallery, a hand for your coding agent, and whatever you add yourself, all where the pointer already is.
 It is one native program of about a megabyte, written in Rust. No browser engine, no account, no telemetry, and nothing is drawn until you wiggle.
@@ -67,7 +67,7 @@ Optional: `icon` (a name from the picker, a code point such as `E70F`, or an emo
 
 These are filled in: `{selection}` `{clipboard}` `{capture}` `{title}` `{app}` `{x}` `{y}` `{date}` `{time}` `{home}` `{captures}` (the folder they are in). With `:url` they fit into a link.
 Scripts get them as `$env:WIGGLE_SELECTION` and so on, so that no window title can turn into code. Take the same care with `run`: do not hand
-`{title}` or `{selection}` to a shell.
+`{title}` or `{selection}` to a shell, and do not begin `open` with them, because it also starts programs.
 
 **Plugins** are actions with a folder: `.wiggle\actions\weather\action.toml`, next to the scripts it uses. It runs in that folder.
 A plugin can do whatever you can, so read one before you add it.
@@ -79,7 +79,7 @@ work without pasting. Any other program that speaks the Model Context Protocol c
 
 ## Get it
 
-Download `wiggle.exe` from the [releases](https://github.com/meghjagad007/wiggle/releases/latest) and start it. That is all; it waits near the clock.
+Download `wiggle.exe` from the [releases](https://github.com/meghjagad007/Wiggle/releases/latest) and start it. That is all; it waits near the clock.
 To keep it, run this where you saved it. It copies Wiggle to your programs and starts it with Windows:
 
 ```
@@ -125,6 +125,7 @@ The program in the pictures is real; the shop, the chats and the recipe are made
 ## Licence
 
 [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), whichever you prefer.
+Smooth as a whole is under the GPL 3.0. Wiggle only has the three crates of it that its authors share under MIT or Apache 2.0, with their licences next to them.
 
 ## Contributions
 

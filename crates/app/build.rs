@@ -1,6 +1,8 @@
 //! Gives the program its icon and its manifest.
 fn main() {
     println!("cargo:rerun-if-changed=res");
+    // Libraries come from Windows only, not from the folder Wiggle was downloaded to.
+    println!("cargo:rustc-link-arg-bins=/DEPENDENTLOADFLAG:0x800");
     let mut r = winresource::WindowsResource::new();
     if std::path::Path::new("res/wiggle.ico").exists() {
         r.set_icon("res/wiggle.ico");

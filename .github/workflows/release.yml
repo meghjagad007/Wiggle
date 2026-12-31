@@ -21,7 +21,7 @@ jobs:
     env:
       TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
       - name: The tag, the program and the changelog agree
@@ -44,7 +44,7 @@ jobs:
       - name: The licences of everything that is inside
         run: node .github/licences.mjs > out/LICENSES.txt
       - run: cp target/release/wiggle.exe out && cd out && sha256sum -t wiggle.exe > SHA256SUMS.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: wiggle
           path: out
@@ -61,7 +61,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       TAG: ${{ github.ref_name }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: wiggle
           path: out

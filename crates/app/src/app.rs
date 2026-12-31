@@ -901,7 +901,7 @@ impl App {
                 self.leave();
                 self.settle();
                 if let Some(f) = file {
-                    if std::process::Command::new("notepad.exe").arg(&f).spawn().is_err() {
+                    if std::process::Command::new(sys::system("notepad.exe")).arg(&f).spawn().is_err() {
                         sys::reveal(&f);
                     }
                 }

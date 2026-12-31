@@ -1,5 +1,9 @@
 # What is new
 
+## 0.1.1
+
+- Wiggle takes its libraries, PowerShell and Notepad only from Windows itself, never from the folder it was downloaded to.
+
 ## 0.1.0
 
 The first version.
