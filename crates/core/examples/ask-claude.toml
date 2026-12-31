@@ -1,0 +1,6 @@
+# Drag a box around something, and Claude Code opens in a terminal, looking at it.
+name = "Ask Claude"
+icon = "spark"
+grab = "area"
+needs = "claude"
+run = ["wt.exe", "-d", "{home}", "cmd", "/k", "claude", "Look at this screenshot and tell me what you see: {capture}"]
