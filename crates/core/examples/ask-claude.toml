@@ -1,0 +1,7 @@
+# Drag a box around something, and Claude Code opens in a terminal, looking at it.
+# It starts in the folder of your captures, so it asks only once whether you trust that folder.
+name = "Ask Claude"
+icon = "spark"
+grab = "area"
+needs = "claude"
+run = ["wt.exe", "-d", "{captures}", "cmd", "/k", "claude", "Look at this screenshot and tell me what you see: {capture}"]

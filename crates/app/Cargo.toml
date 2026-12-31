@@ -1,0 +1,25 @@
+[package]
+name = "wiggle"
+description = "Wiggle the mouse, and your own actions appear around it"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "wiggle"
+path = "src/main.rs"
+
+[dependencies]
+wiggle-core.workspace = true
+smooth-shapes.workspace = true
+smooth-motion.workspace = true
+smooth-compose.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+windows.workspace = true
+windows-core.workspace = true
+windows-numerics.workspace = true
+
+[build-dependencies]
+winresource = "0.1"

@@ -1,0 +1,70 @@
+name: release
+# A tag such as v0.1.0 makes a draft of a release. Nobody sees it before it is published by hand.
+# A change to this file, the version or the changelog is tried without the last step.
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths: [".github/workflows/release.yml", "Cargo.toml", "CHANGELOG.md"]
+
+permissions: {}
+
+jobs:
+  # Everything that runs code of others, such as the build scripts of libraries, happens here and may only read.
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    env:
+      TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: The tag, the program and the changelog agree
+        run: |
+          v="$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -1)"
+          test -n "$v"
+          test -z "$TAG" || test "$TAG" = "v$v"
+          mkdir out
+          awk -v v="$v" '/^## /{on = ($2 == v)} on && !/^## /' CHANGELOG.md > out/notes.md
+          grep -q '[^[:space:]]' out/notes.md
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+      - run: rustup update stable --no-self-update && rustup default stable
+      - run: cargo test --workspace --locked
+      - run: cargo build --release --locked -p wiggle
+      - name: It says what it should
+        shell: pwsh
+        run: |
+          $v = (Get-Item target/release/wiggle.exe).VersionInfo
+          if ($v.ProductName -ne 'Wiggle' -or -not $v.ProductVersion.StartsWith($env:VERSION)) { $v | Format-List; exit 1 }
+      - name: The licences of everything that is inside
+        run: node .github/licences.mjs > out/LICENSES.txt
+      - run: cp target/release/wiggle.exe out && cd out && sha256sum -t wiggle.exe > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wiggle
+          path: out
+          if-no-files-found: error
+
+  # Only this may write, and it runs nothing but the steps below.
+  draft:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wiggle
+          path: out
+      - run: sha256sum --check --strict SHA256SUMS.txt
+        working-directory: out
+      - run: gh release create "$TAG" out/wiggle.exe out/SHA256SUMS.txt out/LICENSES.txt --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "Wiggle ${TAG#v}" --notes-file out/notes.md

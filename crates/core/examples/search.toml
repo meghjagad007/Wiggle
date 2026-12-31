@@ -1,0 +1,4 @@
+# Mark some text anywhere, wiggle, and search the web for it.
+name = "Search the web"
+icon = "search"
+open = "https://www.google.com/search?q={selection:url}"
