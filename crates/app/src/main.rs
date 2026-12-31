@@ -18,6 +18,7 @@ mod win;
 
 use windows::Win32::System::Com::{CoInitializeEx, COINIT_MULTITHREADED};
 use windows::Win32::System::Console::{AttachConsole, ATTACH_PARENT_PROCESS};
+use windows::Win32::System::LibraryLoader::{SetDefaultDllDirectories, LOAD_LIBRARY_SEARCH_SYSTEM32};
 
 const HELP: &str = "wiggle                start it; it waits for you to wiggle the mouse
 wiggle open           open the ring at the pointer
@@ -32,6 +33,8 @@ wiggle --install      copy it to your programs, and start it with Windows
 wiggle --uninstall";
 
 fn main() {
+    // What Windows loads later on comes from Windows too; build.rs sees to what is loaded at the start.
+    let _ = unsafe { SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_SYSTEM32) };
     let args: Vec<String> = std::env::args().skip(1).collect();
     let words: Vec<&str> = args.iter().map(String::as_str).collect();
     // Answers go to the terminal it was typed in.
