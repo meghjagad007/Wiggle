@@ -55,7 +55,7 @@ fn program(a: &Action, parts: &[String], f: &Facts) -> Result<(), String> {
 fn script(a: &Action, text: &str, f: &Facts) -> Result<Option<String>, String> {
     let full = format!("$ProgressPreference='SilentlyContinue'\n[Console]::OutputEncoding=[Text.Encoding]::UTF8\n{text}");
     let coded = crate::mcp::base64(&full.encode_utf16().flat_map(u16::to_le_bytes).collect::<Vec<_>>());
-    let mut c = Command::new("powershell.exe");
+    let mut c = Command::new(sys::system(r"WindowsPowerShell\v1.0\powershell.exe"));
     c.args(["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-EncodedCommand", &coded]).stdin(Stdio::null()).creation_flags(NO_WINDOW);
     prepare(&mut c, a, f);
     let out = c.output().map_err(|e| e.to_string())?;

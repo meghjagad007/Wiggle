@@ -124,9 +124,14 @@ pub fn folder(id: &GUID) -> Option<PathBuf> {
 pub fn home() -> PathBuf {
     folder(&FOLDERID_Profile).unwrap_or_else(|| PathBuf::from("."))
 }
+/// A program of Windows itself. By its name alone, one of the same name next to Wiggle would come first,
+/// and that may be a folder full of downloads.
+pub fn system(program: &str) -> PathBuf {
+    folder(&FOLDERID_System).unwrap_or_else(|| PathBuf::from(r"C:\Windows\System32")).join(program)
+}
 /// Settings and actions; another place for trying things out.
 pub fn base() -> PathBuf {
-    std::env::var_os("WIGGLE_HOME").map_or_else(|| home().join(".wiggle"), PathBuf::from)
+    std::env::var_os("WIGGLE_TRIAL").map_or_else(|| home().join(".wiggle"), PathBuf::from)
 }
 
 /// Open something with whatever program is meant for it.
