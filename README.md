@@ -129,4 +129,6 @@ Smooth as a whole is under the GPL 3.0. Wiggle only has the three crates of it t
 
 ## Contributions
 
-This is a personal project, so I do not take issues, pull requests or feature requests. You are free to fork it and make it your own.
+Found a problem or have an idea? [Open an issue](https://github.com/meghjagad007/Wiggle/issues). Please say which version of Wiggle and of Windows you have, and what you did before it happened.
+
+This is a personal project, so answers can take a while and I do not take pull requests. You are free to fork it and make it your own.
